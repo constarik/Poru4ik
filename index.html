@@ -80,14 +80,58 @@
             .header {
                 padding: 60px 15px;
             }
-            
+
             .content {
                 padding: 20px 15px;
             }
-            
+
             .section {
                 padding: 15px;
             }
+        }
+
+        .code-example {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .code-example code {
+            display: block;
+            white-space: pre;
+        }
+
+        .snippet-title {
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .code-keyword {
+            color: #569cd6;
+        }
+
+        .code-string {
+            color: #ce9178;
+        }
+
+        .code-comment {
+            color: #6a9955;
+        }
+
+        .code-function {
+            color: #dcdcaa;
+        }
+
+        .code-property {
+            color: #9cdcfe;
         }
     </style>
 </head>
@@ -145,6 +189,107 @@
             </div>
         </div>
         
+        <div class="section">
+            <h2>Примеры кода</h2>
+            <p>Для любителей веб-мастерства представляем полезные образцы кодирования:</p>
+
+            <div class="snippet-title">1. Адаптивная навигация (HTML + CSS)</div>
+            <div class="code-example"><code><span class="code-comment">/* CSS для адаптивного меню */</span>
+<span class="code-keyword">.nav</span> {
+    <span class="code-property">display</span>: flex;
+    <span class="code-property">justify-content</span>: <span class="code-string">space-between</span>;
+    <span class="code-property">align-items</span>: center;
+    <span class="code-property">padding</span>: 1rem;
+}
+
+<span class="code-keyword">@media</span> (<span class="code-property">max-width</span>: 768px) {
+    <span class="code-keyword">.nav</span> {
+        <span class="code-property">flex-direction</span>: column;
+    }
+}</code></div>
+
+            <div class="snippet-title">2. Плавная прокрутка (JavaScript)</div>
+            <div class="code-example"><code><span class="code-comment">// Плавная прокрутка к элементу</span>
+<span class="code-keyword">function</span> <span class="code-function">scrollToElement</span>(elementId) {
+    <span class="code-keyword">const</span> element = document.<span class="code-function">getElementById</span>(elementId);
+    element.<span class="code-function">scrollIntoView</span>({
+        <span class="code-property">behavior</span>: <span class="code-string">'smooth'</span>,
+        <span class="code-property">block</span>: <span class="code-string">'start'</span>
+    });
+}
+
+<span class="code-comment">// Применение</span>
+document.<span class="code-function">querySelector</span>(<span class="code-string">'.button'</span>)
+    .<span class="code-function">addEventListener</span>(<span class="code-string">'click'</span>, () => {
+        <span class="code-function">scrollToElement</span>(<span class="code-string">'content'</span>);
+    });</code></div>
+
+            <div class="snippet-title">3. Форма с валидацией (JavaScript)</div>
+            <div class="code-example"><code><span class="code-comment">// Проверка email при отправке формы</span>
+<span class="code-keyword">const</span> form = document.<span class="code-function">querySelector</span>(<span class="code-string">'form'</span>);
+
+form.<span class="code-function">addEventListener</span>(<span class="code-string">'submit'</span>, (e) => {
+    e.<span class="code-function">preventDefault</span>();
+    <span class="code-keyword">const</span> email = form.<span class="code-function">querySelector</span>(<span class="code-string">'input[type="email"]'</span>).<span class="code-property">value</span>;
+
+    <span class="code-keyword">if</span> (<span class="code-function">validateEmail</span>(email)) {
+        <span class="code-function">alert</span>(<span class="code-string">'Форма отправлена успешно!'</span>);
+    } <span class="code-keyword">else</span> {
+        <span class="code-function">alert</span>(<span class="code-string">'Введите корректный email'</span>);
+    }
+});
+
+<span class="code-keyword">function</span> <span class="code-function">validateEmail</span>(email) {
+    <span class="code-keyword">return</span> /^[^\s@]+@[^\s@]+\.[^\s@]+$/.<span class="code-function">test</span>(email);
+}</code></div>
+
+            <div class="snippet-title">4. CSS Grid Layout</div>
+            <div class="code-example"><code><span class="code-comment">/* Сетка для карточек */</span>
+<span class="code-keyword">.card-grid</span> {
+    <span class="code-property">display</span>: grid;
+    <span class="code-property">grid-template-columns</span>: <span class="code-function">repeat</span>(<span class="code-function">auto-fit</span>, <span class="code-function">minmax</span>(250px, 1fr));
+    <span class="code-property">gap</span>: 20px;
+    <span class="code-property">padding</span>: 20px;
+}
+
+<span class="code-keyword">.card</span> {
+    <span class="code-property">background</span>: <span class="code-string">white</span>;
+    <span class="code-property">border-radius</span>: 8px;
+    <span class="code-property">box-shadow</span>: 0 2px 8px <span class="code-function">rgba</span>(0,0,0,0.1);
+    <span class="code-property">padding</span>: 20px;
+}</code></div>
+
+            <div class="snippet-title">5. Темная тема (CSS Variables)</div>
+            <div class="code-example"><code><span class="code-comment">/* Использование CSS переменных для темной темы */</span>
+<span class="code-keyword">:root</span> {
+    <span class="code-property">--bg-color</span>: <span class="code-string">#ffffff</span>;
+    <span class="code-property">--text-color</span>: <span class="code-string">#2a2a2a</span>;
+}
+
+<span class="code-keyword">body.dark-theme</span> {
+    <span class="code-property">--bg-color</span>: <span class="code-string">#1e1e1e</span>;
+    <span class="code-property">--text-color</span>: <span class="code-string">#d4d4d4</span>;
+}
+
+<span class="code-keyword">body</span> {
+    <span class="code-property">background-color</span>: <span class="code-function">var</span>(--bg-color);
+    <span class="code-property">color</span>: <span class="code-function">var</span>(--text-color);
+}</code></div>
+
+            <div class="snippet-title">6. Fetch API для загрузки данных</div>
+            <div class="code-example"><code><span class="code-comment">// Асинхронная загрузка данных</span>
+<span class="code-keyword">async function</span> <span class="code-function">loadData</span>() {
+    <span class="code-keyword">try</span> {
+        <span class="code-keyword">const</span> response = <span class="code-keyword">await</span> <span class="code-function">fetch</span>(<span class="code-string">'https://api.example.com/data'</span>);
+        <span class="code-keyword">const</span> data = <span class="code-keyword">await</span> response.<span class="code-function">json</span>();
+
+        <span class="code-function">displayData</span>(data);
+    } <span class="code-keyword">catch</span> (error) {
+        console.<span class="code-function">error</span>(<span class="code-string">'Ошибка загрузки:'</span>, error);
+    }
+}</code></div>
+        </div>
+
         <div class="section">
             <h2>Присоединяйтесь к нам</h2>
             <p>Ежели вам по душе наше общество, будем рады видеть вас на наших собраниях. Извольте оставить свой адрес для переписки ниже.</p>
